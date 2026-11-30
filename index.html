@@ -957,6 +957,7 @@ padding:20px;
           <span class="service-badge">📸 Photography</span>
           <span class="service-badge">🎧 DJ Services</span>
           <span class="service-badge">🔐 Cyber Security</span>
+          <span class="service-badge">👨‍💻 Programming</span>
         </div>
       </div>
 
@@ -1134,6 +1135,7 @@ padding:20px;
 <option value="Photography">Photography</option>
 <option value="Graphic Design">Graphic Design</option>
 <option value="Cyber Security">Cyber Security</option>
+<option value="Programming">Programming</option>
 </select>
 </div>
 <div class="form-group">
@@ -1182,6 +1184,7 @@ padding:20px;
 <option value="Photography">Photography</option>
 <option value="Graphic Design">Graphic Design</option>
 <option value="Cyber Security">Cyber Security</option>
+<option value="Programming">Programming</option>
 </select>
 <h3>All Bookings:</h3>
 <ul id="bookingsList"></ul>
@@ -1319,12 +1322,13 @@ const ZKB = {
     "Event Solutions":{icon:"🎉",detail:`Full creative and entertainment support for events.\n\nEVENT SERVICES:\n• DJ Entertainment & Event Music\n• Event Branding & Posters\n• Event Photography & Videography\n• Social Media Event Content\n• Promotional Campaigns\n• Digital Invitations\n• Entertainment Coordination`,opts:["DJ Services","Photography","Book Event Package","All services"]},
     "Live Streaming":{icon:"📡",detail:`Professional live streaming for events, services, and online broadcasts.\n\nLIVE STREAMING SERVICES:\n• Church Service & Event Live Streaming\n• Wedding Live Streaming (for distant family)\n• Concert & Conference Streaming\n• Multi-camera Live Production\n• YouTube, Facebook & Instagram Live Setup\n• Live Streaming Equipment & Crew\n• Stream Recording & Highlight Editing\n\nWHAT'S INCLUDED:\n• On-site streaming crew & equipment\n• Stable internet/backup connection setup\n• Multi-platform simulcast (YouTube + Facebook + Instagram)\n• Post-event recording delivered\n\nPRICING:\n• Basic (single camera) — From KES 6,000\n• Standard (multi-camera) — From KES 12,000\n• Premium (full production + editing) — From KES 20,000`,opts:["DJ Services","Videography","Book Live Streaming","All services"]},
     "Podcast Production":{icon:"🎙️",detail:`End-to-end podcast production so you can focus on the conversation.\n\nPODCAST SERVICES:\n• Podcast Recording (audio & video)\n• Studio & On-location Setup\n• Audio Editing & Mixing\n• Video Editing for YouTube/social clips\n• Intro/Outro & Sound Branding\n• Cover Art & Episode Thumbnails\n• Show Notes & Distribution Guidance\n\nWHAT'S INCLUDED:\n• Professional mic & camera setup\n• Multi-episode packages available\n• Short-form clips cut for TikTok/Reels/Shorts\n\nPRICING:\n• Single episode (audio only) — From KES 2,500\n• Single episode (audio + video) — From KES 5,000\n• Monthly package (4 episodes) — From KES 15,000`,opts:["Videography","Content Creation","Book Podcast Production","All services"]},
+    "Programming":{icon:"👨‍💻",detail:`Custom software built around your idea or business.\n\nWHAT WE PROGRAM:\n• Custom Web Applications & Dashboards\n• Mobile-friendly Apps & PWAs (installable apps)\n• Business Systems (booking, inventory, client & admin portals)\n• APIs & Third-party Integrations (payments, WhatsApp, maps)\n• Automation Scripts & Chatbots\n• Database Design & Setup\n• Bug Fixing & Code Review\n• Ongoing Maintenance & Updates\n\nTECHNOLOGIES: HTML, CSS, JavaScript, Python, Node.js and more, chosen to fit your project.\n\nHOW IT WORKS:\n1. Tell us what you need\n2. We send a scope & quote\n3. We build and show you progress\n4. Launch, handover & support\n\nPACKAGES:\n• Basic — KES 5,000 (small script, fix or one-page tool)\n• Standard — KES 15,000 (custom web app or business system)\n• Premium — KES 35,000 (large multi-feature system)\n\nVery large projects get a custom quote. Contact us with your idea.`,opts:["Web Design","Business Solutions","Book Programming","All services"]},
     "SEO & Online Growth":{icon:"📈",detail:`Help your website and brand get found and grow online.\n\nSEO & GROWTH SERVICES:\n• On-Page SEO (titles, meta, keywords, structure)\n• Google Business Profile Setup & Optimization\n• Website Speed & Technical SEO Audit\n• Local SEO (rank for "near me" searches)\n• Keyword Research & Content Strategy\n• Backlink & Off-Page SEO Guidance\n• Monthly SEO Reporting\n\nWHAT'S INCLUDED:\n• SEO audit report with clear action items\n• Google Search Console & Analytics setup\n• Ongoing optimization (for monthly packages)\n\nPRICING:\n• SEO Audit — From KES 3,000\n• One-time Optimization — From KES 8,000\n• Monthly SEO Management — From KES 10,000/month`,opts:["Web Design","Digital Marketing","Book SEO Services","All services"]}
   }
 };
 
 const ZMAIN=["Graphic Design 🎨","DJ Services 🎷","Photography 📸","Cybersecurity 🔒","Have I Been Hacked? 🚨","Stay Safe Online 🛡️","Cyber Threats ⚠️","More services","Pricing","About us","Contact us","FAQs"];
-const ZALL=["Graphic Design 🎨","Branding ✨","Web Design 💻","DJ Services 🎧","Photography 📸","Videography 🎬","Cybersecurity 🔒","Digital Marketing 📣","Printing 🖨️","Motion Graphics ⚡","Content Creation ✍️","Business Solutions ⚙️","Event Solutions 🎉","Live Streaming 📡","Podcast Production 🎙️","SEO & Online Growth 📈","Main menu"];
+const ZALL=["Graphic Design 🎨","Branding ✨","Web Design 💻","DJ Services 🎧","Photography 📸","Videography 🎬","Cybersecurity 🔒","Digital Marketing 📣","Printing 🖨️","Motion Graphics ⚡","Content Creation ✍️","Business Solutions ⚙️","Event Solutions 🎉","Live Streaming 📡","Podcast Production 🎙️","SEO & Online Growth 📈","Programming 👨‍💻","Main menu"];
 
 let zOpened=false;
 
@@ -1334,7 +1338,7 @@ function toggleZeks(){
   if(zOpened){
     panel.classList.add('open');
     if(!document.getElementById('zmsgs').hasChildNodes()){
-      setTimeout(()=>zBot(`Hey! 👋 Welcome to Distortion Entertainment.\n\n"${ZKB.brand.tagline}"\n\nI'm Zeks, your digital assistant. What can I help you with?`,ZMAIN),300);
+      setTimeout(()=>zBot((window.dzWish?window.dzWish():'')+`Hey! 👋 Welcome to Distortion Entertainment.\n\n"${ZKB.brand.tagline}"\n\nI'm Zeks, your digital assistant. What can I help you with?`,ZMAIN),300);
     }
     setTimeout(()=>document.getElementById('zinp').focus(),400);
   } else {
@@ -1670,7 +1674,7 @@ function zDetectDesign(lc){
 }
 
 function zSvcKey(lc){
-  const map={'brand':['Branding'],'rebrand':['Branding'],'identity':['Branding'],'dj':['DJ Services'],'music':['DJ Services'],'wedding':['DJ Services'],'party':['DJ Services'],'event':['Event Solutions'],'concert':['DJ Services'],'photo':['Photography'],'portrait':['Photography'],'fashion':['Photography'],'graduation':['Photography'],'video':['Videography'],'film':['Videography'],'cinematic':['Videography'],'music video':['Videography'],'cyber':['Cybersecurity'],'security':['Cybersecurity'],'pentest':['Cybersecurity'],'penetration':['Cybersecurity'],'audit':['Cybersecurity'],'hack':['Cybersecurity'],'vulnerability':['Cybersecurity'],'marketing':['Digital Marketing'],'content':['Content Creation'],'booking system':['Business Solutions'],'dashboard':['Business Solutions'],'stream':['Live Streaming'],'live stream':['Live Streaming'],'broadcast':['Live Streaming'],'podcast':['Podcast Production'],'seo':['SEO & Online Growth'],'search engine':['SEO & Online Growth'],'google ranking':['SEO & Online Growth'],'website traffic':['SEO & Online Growth']};
+  const map={'programming':['Programming'],'programmer':['Programming'],'coding':['Programming'],'software':['Programming'],'developer':['Programming'],'python':['Programming'],'javascript':['Programming'],'brand':['Branding'],'rebrand':['Branding'],'identity':['Branding'],'dj':['DJ Services'],'music':['DJ Services'],'wedding':['DJ Services'],'party':['DJ Services'],'event':['Event Solutions'],'concert':['DJ Services'],'photo':['Photography'],'portrait':['Photography'],'fashion':['Photography'],'graduation':['Photography'],'video':['Videography'],'film':['Videography'],'cinematic':['Videography'],'music video':['Videography'],'cyber':['Cybersecurity'],'security':['Cybersecurity'],'pentest':['Cybersecurity'],'penetration':['Cybersecurity'],'audit':['Cybersecurity'],'hack':['Cybersecurity'],'vulnerability':['Cybersecurity'],'marketing':['Digital Marketing'],'content':['Content Creation'],'booking system':['Business Solutions'],'dashboard':['Business Solutions'],'stream':['Live Streaming'],'live stream':['Live Streaming'],'broadcast':['Live Streaming'],'podcast':['Podcast Production'],'seo':['SEO & Online Growth'],'search engine':['SEO & Online Growth'],'google ranking':['SEO & Online Growth'],'website traffic':['SEO & Online Growth']};
   for(const[k,v]of Object.entries(map)){if(lc.includes(k))return v[0];}
   return null;
 }
@@ -1684,7 +1688,7 @@ const ZFAQ = {
   'student':{title:"Student Discounts",detail:"Yes! 🎓 We support students and student organizations:\n\n• 10–15% off Graphic Design services (posters, flyers, logos) for individual students with valid student ID\n• Special rates for campus events, clubs & societies (DJ, photography, design bundles)\n• Discounts apply best when booked in advance — last-minute rush jobs may not qualify\n\nJust mention you're a student when you reach out and we'll sort you out!",opts:["Payment Methods","Book a service","Main menu"]},
   'favorite event':{title:"Our Favorite Type of Event",detail:"Honestly? We love them all for different reasons 😄\n\n🎉 Weddings — the emotion and the storytelling through photography & DJ sets\n🎓 Campus/student events — high energy, creative freedom, great crowds\n🏢 Corporate launches & brand activations — where our design + cybersecurity + event skills all come together\n🎂 Intimate private parties — personal touches make these special\n\nWhatever the event, we bring the same energy: Making Ordinary Extra Ordinary.",opts:["View our services","Book a service","Main menu"]},
   'installments':{title:"Installment Payments",detail:"Yes, we offer flexible payment plans for bigger projects 💰\n\n• Web design, branding packages, company profiles & large cybersecurity projects can be split into milestone-based payments\n• Typically: deposit to start → payment at midpoint/draft stage → final payment on delivery\n• Exact installment structure is agreed upfront based on project size and timeline\n\nSmaller bookings (single DJ gigs, one-off design pieces, single photography sessions) usually just need the standard 50% deposit + balance on delivery.",opts:["Payment Methods","Deposit & Cancellation Policy","Book a service"]},
-  'outside kenya':{title:"Clients Outside Kenya",detail:"Absolutely, we work with clients beyond Kenya too! 🌍\n\n💻 REMOTE-FRIENDLY SERVICES (no location limit):\n• Graphic Design & Branding\n• Web Design\n• Cybersecurity consulting, audits & training\n\n📸 ON-SITE SERVICES (Kenya-based):\n• DJ, Photography, Videography & Live Streaming are delivered in-person, so these are mainly for events within Kenya — though we're open to discussing travel for select destination events.\n\nPayment for international clients can be arranged via bank transfer or other agreed methods.",opts:["Payment Methods","Contact us","Main menu"]},
+  'outside kenya':{title:"Clients Outside Kenya",detail:"Absolutely, we work with clients beyond Kenya too! 🌍\n\n💻 REMOTE-FRIENDLY SERVICES (no location limit):\n• Graphic Design & Branding\n• Web Design\n• Programming\n• Cybersecurity consulting, audits & training\n\n📸 ON-SITE SERVICES (Kenya-based):\n• DJ, Photography, Videography & Live Streaming are delivered in-person, so these are mainly for events within Kenya — though we're open to discussing travel for select destination events.\n\nPayment for international clients can be arranged via bank transfer or other agreed methods.",opts:["Payment Methods","Contact us","Main menu"]},
   'different':{title:"What Makes Us Different",detail:"Great question! A few things set Distortion Entertainment apart:\n\n✨ ALL-IN-ONE — We combine creative services (DJ, photography, design) with cybersecurity, which most agencies don't offer\n🎯 Personal touch — led directly by our founder, DJ Zeks, with a small dedicated team, not a faceless call center\n⚡ Fast turnaround without cutting corners on quality\n🤝 Honest, flexible pricing & payment plans that work for individuals, students and businesses alike\n💡 Our motto says it best: \"Making Ordinary Extra Ordinary.\"",opts:["Meet the Team","View our services","Main menu"]},
   'bundle discount':{title:"Multi-Service / Bundle Discounts",detail:"Yes! Booking multiple services together saves you money 📦\n\n• Combine DJ + Photography + Videography for an event and get a bundled rate\n• Pair Graphic Design (branding/logo) with Web Design for a discounted package\n• Cybersecurity packages can be bundled with website/design work for business clients\n\nThe more services you combine, the more we can flex on pricing — just tell us everything you need and we'll put together a custom quote.",opts:["Pricing","Book a service","Main menu"]},
   'drone':{title:"Drone Photography & Videography",detail:"We can arrange aerial/drone coverage for select events 🚁📸\n\n• Great for large outdoor events, weddings, corporate activations & venue establishing shots\n• Availability depends on venue permissions, safety regulations & weather on the day\n• Usually offered as an add-on to a full Photography/Videography booking rather than standalone\n\nLet us know your venue and event type when booking and we'll confirm if drone coverage is possible for it.",opts:["Photography","Videography","Book a service"]},
@@ -2044,7 +2048,7 @@ function zHandleOpt(opt){
   if(lc.includes('book')||lc.includes('quote')){zStartBooking(zExtractBookedService(clean,lc));return;}
   if(lc.includes('contact')){zBot("📞 "+ZKB.brand.phone+"\n📧 "+ZKB.brand.email+"\n🌐 "+ZKB.brand.website+"\n📲 WhatsApp: 0717 140 103",["Book a service","Main menu"]);return;}
   if(lc.includes('about')){zBot(ZKB.brand.about+'\n\n"'+ZKB.brand.tagline+'"',["View our services","Contact us","Main menu"]);return;}
-  if(lc.includes('pricing')){zBot("Our pricing:\n\n🎧 DJ Services: Basic 5K - Standard 8K - Premium 12K\n📸 Photography: Basic 3K - Standard 6K - Premium 10K\n🎨 Graphic Design: Logos from 2K - Flyers from 500\n🔒 Cybersecurity: Starter 15K - Business 50K - Advanced 100K+\n💻 Web Design: Basic from 8K\n\nContact us for a custom quote!",["Book a service","Cybersecurity Packages","Main menu"]);return;}
+  if(lc.includes('pricing')){zBot("Our pricing:\n\n🎧 DJ Services: Basic 5K - Standard 8K - Premium 12K\n📸 Photography: Basic 3K - Standard 6K - Premium 10K\n🎨 Graphic Design: Logos from 2K - Flyers from 500\n🔒 Cybersecurity: Starter 15K - Business 50K - Advanced 100K+\n💻 Web Design: Basic from 8K\n👨‍💻 Programming: Basic 5K - Standard 15K - Premium 35K\n\nContact us for a custom quote!",["Book a service","Cybersecurity Packages","Main menu"]);return;}
   const ck=zDetectCyber(lc);
   if(ck&&ZCYBER[ck]){const c=ZCYBER[ck];zBot(c.title+'\n\n'+c.detail,["Book this service","Cybersecurity Packages","Back to Cybersecurity menu"],900);return;}
   if(lc.includes('cybersecurity')||lc.includes('cyber security')||(lc.includes('security')&&!lc.includes('design'))){zBot("Explore our cybersecurity services:",ZCYBER_MENU);return;}
@@ -2063,7 +2067,7 @@ function zHandleInput(){
   inp.value='';zAddMsg(text,'user');
   const lc=text.toLowerCase();
   if(zBooking){zBookingStep(text);return;}
-  if(lc.match(/^(hi|hello|hey|halo|habari|sasa|wassup|yo|sup)/)){zBot("Hey! 👋 Welcome to Distortion Entertainment.\n\n\""+ZKB.brand.tagline+"\"\n\nI'm Zeks, your digital assistant. How can I help you today?",ZMAIN);return;}
+  if(lc.match(/^(hi|hello|hey|halo|habari|sasa|wassup|yo|sup)/)){zBot((window.dzWish?window.dzWish():"")+"Hey! 👋 Welcome to Distortion Entertainment.\n\n\""+ZKB.brand.tagline+"\"\n\nI'm Zeks, your digital assistant. How can I help you today?",ZMAIN);return;}
   {
     const wsReq=zDetectWebsiteSampleRequest(lc);
     if(wsReq){zRequestWebsiteSample(text);return;}
@@ -2103,7 +2107,7 @@ function zHandleInput(){
   if(lc.includes('service')||lc.includes('what do you offer')){zBot("Here are all our services:",ZALL);return;}
   if(lc.includes('about')||lc.includes('who are you')){zBot(ZKB.brand.about,["View our services","Contact us"]);return;}
   if(lc.includes('contact')||lc.includes('phone')||lc.includes('email')||lc.includes('reach')||lc.includes('number')){zBot("📞 "+ZKB.brand.phone+"\n📧 "+ZKB.brand.email+"\n🌐 "+ZKB.brand.website+"\n📲 WhatsApp: 0717 140 103",["Book a service","Main menu"]);return;}
-  if(lc.includes('pricing')||lc.includes('price')||lc.includes('cost')||lc.includes('how much')||lc.includes('bei')){zBot("Our pricing:\n\n🎧 DJ Services: Basic 5K - Standard 8K - Premium 12K\n📸 Photography: Basic 3K - Standard 6K - Premium 10K\n🎨 Graphic Design: Logos from 2K - Flyers from 500\n🔒 Cybersecurity: Starter 15K - Business 50K - Advanced 100K+\n💻 Web Design: Basic from 8K\n\nContact us for a custom quote!",["Book a service","Cybersecurity Packages","Main menu"]);return;}
+  if(lc.includes('pricing')||lc.includes('price')||lc.includes('cost')||lc.includes('how much')||lc.includes('bei')){zBot("Our pricing:\n\n🎧 DJ Services: Basic 5K - Standard 8K - Premium 12K\n📸 Photography: Basic 3K - Standard 6K - Premium 10K\n🎨 Graphic Design: Logos from 2K - Flyers from 500\n🔒 Cybersecurity: Starter 15K - Business 50K - Advanced 100K+\n💻 Web Design: Basic from 8K\n👨‍💻 Programming: Basic 5K - Standard 15K - Premium 35K\n\nContact us for a custom quote!",["Book a service","Cybersecurity Packages","Main menu"]);return;}
   if(lc.includes('book')||lc.includes('hire')||lc.includes('quote')){zStartBooking(zGuessServiceFromText(lc));return;}
   const match=zSvcKey(lc);
   if(match&&ZKB.services[match]){const s=ZKB.services[match];zBot(s.icon+' '+match+'\n\n'+s.detail,s.opts,900);return;}
@@ -2398,7 +2402,8 @@ const pricingData = {
 'DJ Services': {Basic: 5000, Standard: 8000, Premium: 12000},
 'Photography': {Basic: 3000, Standard: 6000, Premium: 10000},
 'Graphic Design': {Basic: 2000, Standard: 4000, Premium: 7000},
-'Cyber Security': {Basic: 4000, Standard: 8000, Premium: 15000}
+'Cyber Security': {Basic: 4000, Standard: 8000, Premium: 15000},
+'Programming': {Basic: 5000, Standard: 15000, Premium: 35000}
 };
 
 function loadPricing(){
@@ -2415,11 +2420,11 @@ ${['Basic','Standard','Premium'].map(tier => `
 <strong>${tier}</strong><br>
 <span class="price">KES ${tiers[tier].toLocaleString()}</span>
 <ul class="price-features">
-<li>✓ ${tier} Support</li>
+${service==='Programming' ? ({Basic:['Small script, fix or one-page tool','1 revision','7-day support'],Standard:['Custom web app or business system','Up to 3 revisions','30-day support'],Premium:['Large multi-feature system','Integrations & admin dashboard','90-day support']})[tier].map(x=>'<li>✓ '+x+'</li>').join('') : `<li>✓ ${tier} Support</li>
 <li>✓ 4-hour Duration</li>
 <li>✓ Equipment Included</li>
 ${tier==='Standard'?'<li>✓ Extra Hour Available</li>':''}
-${tier==='Premium'?'<li>✓ Unlimited Duration</li><li>✓ Premium Equipment</li>':''}
+${tier==='Premium'?'<li>✓ Unlimited Duration</li><li>✓ Premium Equipment</li>':''}`}
 </ul>
 </div>
 `).join('')}
@@ -2796,6 +2801,150 @@ loadTeam();
 loadReviews();
 loadBookings();
 });
+</script>
+
+<!-- ===== HOLIDAY GREETINGS: wishes clients a happy holiday (works offline) ===== -->
+<style>
+#dzHol{position:fixed;inset:0;z-index:12000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.62);backdrop-filter:blur(4px)}
+#dzHol.show{display:flex;animation:dzHolFade .35s ease}
+.dzHol-card{position:relative;overflow:hidden;width:min(420px,100%);text-align:center;background:#1a1a1a;color:#f5f5f5;border:1px solid rgba(255,255,255,.17);border-radius:22px;padding:34px 26px 24px;box-shadow:0 24px 70px rgba(0,0,0,.55);animation:dzHolPop .45s cubic-bezier(.2,1.3,.4,1)}
+.dzHol-card::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,#ffd700,#e11d2e,#ffd700)}
+.dzHol-emoji{font-size:64px;line-height:1.1;margin-bottom:6px;animation:dzHolBounce 1.6s ease-in-out infinite}
+.dzHol-title{font-size:24px;font-weight:700;line-height:1.25;margin:0 0 4px;color:#ffd700}
+.dzHol-to{font-size:15px;font-weight:600;margin:0 0 10px}
+.dzHol-msg{font-size:15px;color:#b5b5bf;margin:0 0 18px;white-space:pre-line}
+.dzHol-sign{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#b5b5bf;margin-bottom:16px}
+.dzHol-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.dzHol-btns a,.dzHol-btns button{font:600 14px 'Poppins',system-ui,sans-serif;border-radius:999px;padding:10px 18px;border:1px solid rgba(255,255,255,.17);cursor:pointer;text-decoration:none;background:transparent;color:#f5f5f5}
+.dzHol-btns .dzHol-primary{background:linear-gradient(135deg,#ffd700,#d9b300);color:#17130a;border-color:transparent}
+.dzHol-conf{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;opacity:.9;animation:dzHolFall linear forwards;pointer-events:none}
+body.light-mode .dzHol-card{background:#fff;color:#222;border-color:rgba(0,0,0,.15)}
+body.light-mode .dzHol-title{color:#a67c00}
+body.light-mode .dzHol-msg,body.light-mode .dzHol-sign{color:#555}
+body.light-mode .dzHol-btns a{color:#222;border-color:rgba(0,0,0,.2)}
+@keyframes dzHolFade{from{opacity:0}to{opacity:1}}
+@keyframes dzHolPop{from{transform:scale(.8) translateY(20px);opacity:0}to{transform:none;opacity:1}}
+@keyframes dzHolBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes dzHolFall{to{transform:translateY(560px) rotate(540deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.dzHol-emoji,.dzHol-conf,.dzHol-card,#dzHol.show{animation:none}.dzHol-conf{display:none}}
+</style>
+<div id="dzHol" role="dialog" aria-modal="true" aria-labelledby="dzHolTitle"></div>
+<script>
+(function(){
+'use strict';
+/* ---- Business details (edit here) ---- */
+var WHATSAPP='254742438180';
+var SIGN='Distortion Entertainment';
+
+/* ---- Date helpers (all dates at noon so time zones never shift the day) ---- */
+function at(y,m,d){return new Date(y,m,d,12,0,0);}
+function shift(d,n){return at(d.getFullYear(),d.getMonth(),d.getDate()+n);}
+function same(a,b){return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();}
+function nth(y,m,wd,n){var f=at(y,m,1);return at(y,m,1+((wd-f.getDay()+7)%7)+(n-1)*7);}
+function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return at(y,mo-1,da);}
+/* Is date d the given month/day in another calendar (islamic, hebrew, chinese)? Uses the phone's built-in calendars, so no internet needed */
+function cal(d,c,m,day){try{var mm,dd;new Intl.DateTimeFormat('en-u-ca-'+c+'-nu-latn',{month:'numeric',day:'numeric'}).formatToParts(d).forEach(function(p){if(p.type==='month')mm=p.value;if(p.type==='day')dd=p.value;});return (typeof m==='string'?String(mm).toLowerCase().indexOf(m)===0:mm===String(m))&&dd===String(day);}catch(e){return false;}}
+function fixed(m,day){return function(d){return d.getMonth()===m-1&&d.getDate()===day;};}
+/* Diwali has no built-in calendar: dates [month(0-11), day] by year. Add more years as needed */
+var DIWALI={2026:[10,8],2027:[9,29],2028:[9,17],2029:[10,5],2030:[9,26]};
+
+/* ---- The holiday list. test(d) says if date d is that holiday. span:2 also covers the next day (moon-sighting can shift Islamic dates by a day) ---- */
+var H=[
+ {id:'newyear',t:'Happy New Year! 🎆',e:'🎆',test:fixed(1,1),m:"A brand new year, new ideas and bigger dreams. Thank you for being part of our story. Here's to making ordinary extra ordinary in the year ahead!"},
+ {id:'valentine',t:"Happy Valentine's Day! ❤️",e:'❤️',test:fixed(2,14),m:"Sending love and warm wishes your way today. Thank you for trusting us with your vision."},
+ {id:'women',t:"Happy International Women's Day! 💜",e:'💜',test:fixed(3,8),m:"Celebrating every woman who creates, leads and inspires. Happy Women's Day from all of us!"},
+ {id:'goodfriday',t:'Blessed Good Friday 🙏',e:'🙏',test:function(d){return same(d,shift(easter(d.getFullYear()),-2));},m:"Wishing you a peaceful and reflective Good Friday with your loved ones."},
+ {id:'easter',t:'Happy Easter! 🐣',e:'🐣',test:function(d){return same(d,easter(d.getFullYear()));},m:"May your Easter be filled with joy, hope and new beginnings. Have a blessed celebration!"},
+ {id:'eastermon',t:'Happy Easter Monday! 🌷',e:'🌷',test:function(d){return same(d,shift(easter(d.getFullYear()),1));},m:"Hope you're enjoying the long weekend. Rest well and recharge!"},
+ {id:'earth',t:'Happy Earth Day! 🌍',e:'🌍',test:fixed(4,22),m:"Let's keep creating a greener, brighter world together."},
+ {id:'labour',t:'Happy Labour Day! 🛠️',e:'🛠️',test:fixed(5,1),m:"To every hard worker and hustler: today is for you. Enjoy your well-earned rest!"},
+ {id:'africa',t:'Happy Africa Day! 🌍',e:'🌍',test:fixed(5,25),m:"Celebrating the creativity, talent and spirit of our continent."},
+ {id:'mothers',t:"Happy Mother's Day! 💐",e:'💐',test:function(d){return same(d,nth(d.getFullYear(),4,0,2));},m:"To all the amazing mothers, thank you for everything you do. Wishing you a day full of love and appreciation."},
+ {id:'madaraka',t:'Happy Madaraka Day! 🇰🇪',e:'🇰🇪',test:fixed(6,1),m:"Celebrating Kenya's journey to self-rule. Happy Madaraka Day from our family to yours!"},
+ {id:'fathers',t:"Happy Father's Day! 👔",e:'👔',test:function(d){return same(d,nth(d.getFullYear(),5,0,3));},m:"To all the great dads and father figures: thank you for your strength and guidance. Enjoy your day!"},
+ {id:'july4',t:'Happy 4th of July! 🎇',e:'🎇',test:fixed(7,4),m:"Warm wishes to our clients in the USA and friends celebrating today!"},
+ {id:'utamaduni',t:'Happy Utamaduni Day! 🎭',e:'🎭',test:fixed(10,10),m:"Celebrating the rich culture and heritage that make Kenya unique."},
+ {id:'mashujaa',t:'Happy Mashujaa Day! 🇰🇪',e:'🇰🇪',test:fixed(10,20),m:"Honouring the heroes and heroines who shaped our nation. Happy Mashujaa Day!"},
+ {id:'halloween',t:'Happy Halloween! 🎃',e:'🎃',test:fixed(10,31),m:"Spooky wishes from Distortion Entertainment. Stay safe and have fun tonight!"},
+ {id:'thanksgiving',t:'Happy Thanksgiving! 🦃',e:'🦃',test:function(d){return same(d,nth(d.getFullYear(),10,4,4));},m:"Grateful for you. Happy Thanksgiving to our clients and friends celebrating today!"},
+ {id:'jamhuri',t:'Happy Jamhuri Day! 🇰🇪',e:'🇰🇪',test:fixed(12,12),m:"Celebrating Kenya's independence and republic. Happy Jamhuri Day!"},
+ {id:'xmaseve',t:'Merry Christmas Eve! 🎄',e:'🎄',test:fixed(12,24),m:"The magic of Christmas is almost here. Wishing you a warm and joyful evening."},
+ {id:'xmas',t:'Merry Christmas! 🎄',e:'🎄',test:fixed(12,25),m:"Wishing you and your loved ones a joyful, peaceful and blessed Christmas. Thank you for being part of our year!"},
+ {id:'boxing',t:'Happy Boxing Day! 🎁',e:'🎁',test:fixed(12,26),m:"Hope your Christmas was wonderful. Enjoy the rest and the good company today!"},
+ {id:'nye',t:"Happy New Year's Eve! 🥂",e:'🥂',test:fixed(12,31),m:"Thank you for an amazing year. Wishing you a safe and joyful countdown to the new one!"},
+ /* Islamic holidays (computed from the Islamic calendar) */
+ {id:'ramadan',t:'Ramadan Kareem! 🌙',e:'🌙',span:2,test:function(d){return cal(d,'islamic-umalqura',9,1);},m:"Wishing you a blessed month of peace, reflection and generosity."},
+ {id:'eidfitr',t:'Eid Mubarak! 🌙✨',e:'🌙',span:2,test:function(d){return cal(d,'islamic-umalqura',10,1);},m:"Eid Mubarak! May Allah accept your fasting and prayers, and fill your day with joy and blessings."},
+ {id:'eidadha',t:'Eid al-Adha Mubarak! 🐑',e:'🕌',span:2,test:function(d){return cal(d,'islamic-umalqura',12,10);},m:"Wishing you and your family a blessed Eid al-Adha filled with peace and happiness."},
+ {id:'hijri',t:'Happy Islamic New Year! 🌙',e:'🌙',span:2,test:function(d){return cal(d,'islamic-umalqura',1,1);},m:"Wishing you a new year of peace, health and blessings."},
+ {id:'maulid',t:'Happy Maulid! 🕌',e:'🕌',span:2,test:function(d){return cal(d,'islamic-umalqura',3,12);},m:"Wishing you a blessed Maulid celebration."},
+ /* Other world celebrations */
+ {id:'cny',t:'Happy Lunar New Year! 🧧',e:'🧧',test:function(d){return cal(d,'chinese',1,1);},m:"Wishing you prosperity, health and good fortune in the new year!"},
+ {id:'diwali',t:'Happy Diwali! 🪔',e:'🪔',test:function(d){var x=DIWALI[d.getFullYear()];return !!x&&d.getMonth()===x[0]&&d.getDate()===x[1];},m:"May the festival of lights brighten your life with joy and prosperity. Happy Diwali!"},
+ {id:'hanukkah',t:'Happy Hanukkah! 🕎',e:'🕎',test:function(d){return cal(d,'hebrew','kisl',25);},m:"Wishing you a bright and joyful Festival of Lights."},
+ {id:'roshhashanah',t:'Shana Tova! 🍎',e:'🍎',test:function(d){return cal(d,'hebrew','tish',1);},m:"Wishing you a sweet and happy new year."}
+];
+
+function holidaysFor(d){return H.filter(function(h){return h.test(d)||(h.span>1&&h.test(shift(d,-1)));});}
+window.dzHolidaysFor=holidaysFor; /* handy for testing in the console */
+
+/* ---- Preview any day: add ?holiday=2026-12-25 to the address ---- */
+function today(){
+  try{var q=new URLSearchParams(location.search).get('holiday');
+    if(q&&/^\d{4}-\d{2}-\d{2}$/.test(q)){var p=q.split('-');return {d:at(+p[0],+p[1]-1,+p[2]),preview:true};}}catch(e){}
+  return {d:new Date(),preview:false};
+}
+function clientName(){try{var n=(localStorage.getItem('dz_name')||'').trim();return n?n.split(/\s+/)[0]:'';}catch(e){return '';}}
+function seen(k){try{return localStorage.getItem('dz_hol_seen')===k;}catch(e){return false;}}
+function mark(k){try{localStorage.setItem('dz_hol_seen',k);}catch(e){}}
+
+/* ---- Short line the Zeks chatbot puts in front of its welcome ---- */
+window.dzWish=function(){
+  var l=holidaysFor(today().d);if(!l.length)return '';
+  var n=clientName();return l[0].t+(n?' '+n+'!':'')+'\n\n';
+};
+
+/* ---- The greeting card ---- */
+function confetti(card){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var cols=['#f2c230','#e11d2e','#ffffff','#25D366','#4da3ff'];
+  for(var i=0;i<28;i++){var c=document.createElement('i');c.className='dzHol-conf';
+    c.style.left=(Math.random()*100)+'%';c.style.background=cols[i%cols.length];
+    c.style.animationDuration=(2.2+Math.random()*2.2)+'s';c.style.animationDelay=(Math.random()*.9)+'s';
+    c.style.transform='rotate('+(Math.random()*360)+'deg)';card.appendChild(c);}
+}
+function show(h){
+  var box=document.getElementById('dzHol');if(!box)return;
+  var n=clientName();
+  box.innerHTML='';
+  var card=document.createElement('div');card.className='dzHol-card';
+  function el(tag,cls,txt){var x=document.createElement(tag);if(cls)x.className=cls;if(txt)x.textContent=txt;return x;}
+  card.appendChild(el('div','dzHol-emoji',h.e));
+  var t=el('h2','dzHol-title',h.t);t.id='dzHolTitle';card.appendChild(t);
+  if(n)card.appendChild(el('p','dzHol-to','Dear '+n+','));
+  card.appendChild(el('p','dzHol-msg',h.m));
+  card.appendChild(el('div','dzHol-sign','With love, '+SIGN));
+  var b=el('div','dzHol-btns');
+  var wa=el('a','',"Wish us back 💬");
+  wa.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(h.t.replace(/\s*[^\w\s!'.,]+\s*$/u,'')+' to you too, Distortion Entertainment!');
+  wa.target='_blank';wa.rel='noopener noreferrer';
+  var ok=el('button','dzHol-primary','Thank you! 🎉');ok.type='button';
+  function close(){box.classList.remove('show');box.innerHTML='';document.removeEventListener('keydown',esc);}
+  function esc(e){if(e.key==='Escape')close();}
+  ok.addEventListener('click',close);
+  box.onclick=function(e){if(e.target===box)close();};
+  document.addEventListener('keydown',esc);
+  b.appendChild(wa);b.appendChild(ok);card.appendChild(b);
+  box.appendChild(card);box.classList.add('show');confetti(card);
+}
+function run(){
+  var T=today(),list=holidaysFor(T.d);if(!list.length)return;
+  var h=list[0],key=h.id+'-'+T.d.getFullYear();
+  if(!T.preview&&seen(key))return; /* once per holiday per year */
+  setTimeout(function(){ if(!T.preview)mark(key); show(h); },1400);
+}
+if(document.readyState==='complete')run();else window.addEventListener('load',run);
+})();
 </script>
 
 </body>
