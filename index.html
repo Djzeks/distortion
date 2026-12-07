@@ -928,6 +928,44 @@ grid-template-columns:1fr;
 padding:20px;
 }
 }
+
+/* ===== APP-STYLE LINK TILES (matches the Distortion app) ===== */
+.container{--surface-2:#1b1b21;--muted:#a4a4af;--border:rgba(255,255,255,.09);--tile-text:#f4f4f6;
+grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;padding:16px 20px}
+body.light-mode .container{--surface-2:#f2f0ea;--muted:#5d5d69;--border:rgba(20,20,30,.10);--tile-text:#17171c}
+.link-item{--ic:#f2c230;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:14px;min-height:132px;
+border-radius:16px;overflow:hidden;text-decoration:none;color:var(--tile-text);text-align:left;font-weight:400;
+background:linear-gradient(160deg,color-mix(in srgb,var(--ic) 9%,var(--surface-2)),var(--surface-2) 70%);
+border:1px solid var(--border);transition:transform .25s,border-color .25s,background .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
+.link-item::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--ic);opacity:.55;transition:opacity .25s}
+.li-icon{--ic:#f2c230;width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:13px;font-size:18px;color:var(--ic);
+background:color-mix(in srgb,var(--ic) 14%,transparent);border:1px solid color-mix(in srgb,var(--ic) 28%,transparent)}
+.li-text{width:100%;min-width:0}
+.li-title{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-weight:600;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.li-sub{display:block;font-size:11.5px;color:var(--muted);line-height:1.4;margin-top:3px}
+.li-arrow{position:absolute;top:12px;right:12px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;font-size:10px;
+background:rgba(255,255,255,.06);color:var(--muted);transition:background .25s,color .25s}
+body.light-mode .li-arrow{background:rgba(0,0,0,.05)}
+.li-badge{font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:6px;color:#f2c230;
+background:rgba(242,194,48,.12);border:1px solid rgba(242,194,48,.3)}
+.is-staff .li-badge{color:#ff8a94;background:rgba(225,29,46,.12);border-color:rgba(225,29,46,.35)}
+body.light-mode .li-badge{color:#946700}
+body.light-mode .is-staff .li-badge{color:#c0121f}
+.link-item:active{transform:scale(.98)}
+.link-item:focus-visible{outline:2px solid #f2c230;outline-offset:2px}
+@media (hover:hover){
+.link-item:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--ic) 55%,transparent);
+background:linear-gradient(160deg,color-mix(in srgb,var(--ic) 14%,var(--surface-2)),var(--surface-2) 70%);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.link-item:hover::after{opacity:1}
+.link-item:hover .li-arrow{background:var(--ic);color:#111}
+}
+@media(max-width:640px){
+.container{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px}
+.link-item{padding:12px;min-height:124px;gap:10px;border-radius:14px}
+.li-icon{width:40px;height:40px;font-size:16px}
+.li-title{font-size:13px}.li-sub{font-size:11px}
+.li-arrow{top:10px;right:10px;width:24px;height:24px}
+}
 </style>
 <script src="https://js.paystack.co/v1/inline.js"></script>
 </head>
@@ -1033,55 +1071,183 @@ padding:20px;
 </section>
 
 <!-- MAIN SERVICES CARDS (grouped by category) -->
-<h3 class="link-category">🏢 Business & Services</h3>
+<div class="link-search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="linkSearch" type="search" placeholder="Search platforms…" aria-label="Search platforms" autocomplete="off"></div>
+<p class="link-empty" id="linkEmpty" hidden>No platforms match your search.</p>
+<section class="link-panel">
+<h3 class="lg-head" role="button" tabindex="0" aria-expanded="true"><span class="lg-ico" aria-hidden="true">🏢</span><span class="lg-name">Business & Services</span><span class="lg-count"></span><svg class="lg-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></h3>
 <div class="container">
-<a href="https://djzeks.github.io/deh" class="card">🌐 Main Website</a>
-<a href="https://djzeks.github.io/hde" class="card">🏢 Company</a>
-<a href="https://djzeks.github.io/freelance-company" class="card">🌍 Freelance Company</a>
-<a href="https://djzeks.github.io/deh-dj-services-/" class="card">🎧 DJ Services</a>
-<a href="https://djzeks.github.io/deh-photographic-services-/" class="card">📸 Photography</a>
-<a href="https://djzeks.github.io/deh-cyber-security-/" class="card">🔐 Cyber Security</a>
-<a href="https://djzeks.github.io/hgd" class="card">🎨 Graphic Design</a>
+<a style="--ic:#38bdf8" class="link-item" href="https://djzeks.github.io/deh" target="_blank" rel="noopener noreferrer">
+<span class="li-icon" style="--ic:#38bdf8"><i class="fa-solid fa-globe" aria-hidden="true"></i></span>
+<span class="li-text"><span class="li-title">Main Website</span><span class="li-sub">Our full company website</span></span>
+<span class="li-arrow" aria-hidden="true"></span>
+</a>
+<a style="--ic:#f2c230" class="link-item" href="https://djzeks.github.io/hde" target="_blank" rel="noopener noreferrer">
+<span class="li-icon" style="--ic:#f2c230"><i class="fa-solid fa-building" aria-hidden="true"></i></span>
+<span class="li-text"><span class="li-title">Company</span><span class="li-sub">About Distortion Entertainment</span></span>
+<span class="li-arrow" aria-hidden="true"></span>
+</a>
+<a style="--ic:#34d399" class="link-item" href="https://djzeks.github.io/freelance-company" target="_blank" rel="noopener noreferrer">
+<span class="li-icon" style="--ic:#34d399"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
+<span class="li-text"><span class="li-title">Freelance Company</span><span class="li-sub">Hire us for freelance work</span></span>
+<span class="li-arrow" aria-hidden="true"></span>
+</a>
+<a style="--ic:#f472b6" class="link-item" href="https://djzeks.github.io/deh-dj-services-/" target="_blank" rel="noopener noreferrer">
+<span class="li-icon" style="--ic:#f472b6"><i class="fa-solid fa-headphones" aria-hidden="true"></i></span>
+<span class="li-text"><span class="li-title">DJ Services</span><span class="li-sub">Events, weddings & live mixes</span></span>
+<span class="li-arrow" aria-hidden="true"></span>
+</a>
+<a style="--ic:#fb923c" class="link-item" href="https://djzeks.github.io/deh-photographic-services-/" target="_blank" rel="noopener noreferrer">
+<span class="li-icon" style="--ic:#fb923c"><i class="fa-solid fa-camera" aria-hidden="true"></i></span>
+<span class="li-text"><span class="li-title">Photography</span><span class="li-sub">Shoots, portraits & events</span></span>
+<span class="li-arrow" aria-hidden="true"></span>
+</a>
+<a style="--ic:#e11d2e" class="link-item" href="https://djzeks.github.io/deh-cyber-security-/" target="_blank" rel="noopener noreferrer">
+<span class="li-icon" style="--ic:#e11d2e"><i class="fa-solid fa-lock" aria-hidden="true"></i></span>
+<span class="li-text"><span class="li-title">Cyber Security</span><span class="li-sub">Security audits & protection</span></span>
+<span class="li-arrow" aria-hidden="true"></span>
+</a>
+<a style="--ic:#a78bfa" class="link-item" href="https://djzeks.github.io/hgd" target="_blank" rel="noopener noreferrer">
+<span class="li-icon" style="--ic:#a78bfa"><i class="fa-solid fa-palette" aria-hidden="true"></i></span>
+<span class="li-text"><span class="li-title">Graphic Design</span><span class="li-sub">Logos, posters & branding</span></span>
+<span class="li-arrow" aria-hidden="true"></span>
+</a>
 </div>
-<h3 class="link-category">👥 Client & Admin Portals</h3>
+</section>
+<section class="link-panel">
+<h3 class="lg-head" role="button" tabindex="0" aria-expanded="true"><span class="lg-ico" aria-hidden="true">👥</span><span class="lg-name">Client & Admin Portals</span><span class="lg-count"></span><svg class="lg-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></h3>
 <div class="container">
-<a href="https://distortion-client-portal.djzeks4.workers.dev" class="card">👥 Clients Portal</a>
-<a href="https://distortion-client-portal.djzeks4.workers.dev/admin.html" class="card">👤 Admin Portal</a>
-<a href="https://djzeks44-star.github.io/distortion-signal-" class="card">👥 Clients Login</a>
+<a style="--ic:#f2c230" class="link-item" href="https://distortion-client-portal.djzeks4.workers.dev" target="_blank" rel="noopener noreferrer">
+<span class="li-icon" style="--ic:#f2c230"><i class="fa-solid fa-users" aria-hidden="true"></i></span>
+<span class="li-text"><span class="li-title">Clients Portal</span><span class="li-sub">Bookings, messages & project updates</span></span>
+<span class="li-arrow" aria-hidden="true"></span>
+</a>
+<a style="--ic:#e11d2e" class="link-item is-staff" href="https://distortion-client-portal.djzeks4.workers.dev/admin.html" target="_blank" rel="noopener noreferrer">
+<span class="li-icon" style="--ic:#e11d2e"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></span>
+<span class="li-text"><span class="li-title">Admin Portal<span class="li-badge">Staff</span></span><span class="li-sub">Staff dashboard</span></span>
+<span class="li-arrow" aria-hidden="true"></span>
+</a>
+<a style="--ic:#f2c230" class="link-item" href="https://djzeks44-star.github.io/distortion-signal-" target="_blank" rel="noopener noreferrer">
+<span class="li-icon" style="--ic:#f2c230"><i class="fa-solid fa-key" aria-hidden="true"></i></span>
+<span class="li-text"><span class="li-title">Clients Login</span><span class="li-sub">Sign in to your client account</span></span>
+<span class="li-arrow" aria-hidden="true"></span>
+</a>
 </div>
-<h3 class="link-category">📼 Apps & Assistants</h3>
+</section>
+<section class="link-panel">
+<h3 class="lg-head" role="button" tabindex="0" aria-expanded="true"><span class="lg-ico" aria-hidden="true">📼</span><span class="lg-name">Apps & Assistants</span><span class="lg-count"></span><svg class="lg-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></h3>
 <div class="container">
-<a href="https://distortion-app.pages.dev" class="card">📼 Distortion App</a>
-<a href="https://djzeks44-star.github.io/Distortion-Assistant-" class="card">💬 Distortion Assistant</a>
+<a style="--ic:#a78bfa" class="link-item" href="https://distortion-app.pages.dev" target="_blank" rel="noopener noreferrer">
+<span class="li-icon" style="--ic:#a78bfa"><i class="fa-solid fa-compact-disc" aria-hidden="true"></i></span>
+<span class="li-text"><span class="li-title">Distortion App</span><span class="li-sub">Music & media app</span></span>
+<span class="li-arrow" aria-hidden="true"></span>
+</a>
+<a style="--ic:#38bdf8" class="link-item" href="https://djzeks44-star.github.io/Distortion-Assistant-" target="_blank" rel="noopener noreferrer">
+<span class="li-icon" style="--ic:#38bdf8"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></span>
+<span class="li-text"><span class="li-title">Distortion Assistant</span><span class="li-sub">Ask questions, get quick help</span></span>
+<span class="li-arrow" aria-hidden="true"></span>
+</a>
 </div>
-<h3 class="link-category">📚 Learning & Courses</h3>
+</section>
+<section class="link-panel">
+<h3 class="lg-head" role="button" tabindex="0" aria-expanded="true"><span class="lg-ico" aria-hidden="true">📚</span><span class="lg-name">Learning & Courses</span><span class="lg-count"></span><svg class="lg-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></h3>
 <div class="container">
-<a href="https://root-access-3ek.pages.dev" class="card">👽 Root-access-mastery</a>
-<a href="https://computer-packages-mastery.pages.dev" class="card">💻🖱️ computer-packages-mastery</a>
-<a href="https://complete-programing-masterclass.pages.dev" class="card">🖥️⌨️ Complete Programming Masterclass From Beginner to Professional</a>
-<a href="https://kali-guide.pages.dev" class="card">🔐🛡️ The Complete Kali Guide from beginner to Professional</a>
+<a style="--ic:#34d399" class="link-item" href="https://root-access-3ek.pages.dev" target="_blank" rel="noopener noreferrer">
+<span class="li-icon" style="--ic:#34d399"><i class="fa-solid fa-terminal" aria-hidden="true"></i></span>
+<span class="li-text"><span class="li-title">Root Access Mastery</span><span class="li-sub">Learn systems & security</span></span>
+<span class="li-arrow" aria-hidden="true"></span>
+</a>
+<a style="--ic:#38bdf8" class="link-item" href="https://computer-packages-mastery.pages.dev" target="_blank" rel="noopener noreferrer">
+<span class="li-icon" style="--ic:#38bdf8"><i class="fa-solid fa-laptop" aria-hidden="true"></i></span>
+<span class="li-text"><span class="li-title">Computer Packages Mastery</span><span class="li-sub">Office & computer skills</span></span>
+<span class="li-arrow" aria-hidden="true"></span>
+</a>
+<a style="--ic:#f2c230" class="link-item" href="https://complete-programing-masterclass.pages.dev" target="_blank" rel="noopener noreferrer">
+<span class="li-icon" style="--ic:#f2c230"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+<span class="li-text"><span class="li-title">Complete Programming Masterclass</span><span class="li-sub">From beginner to professional</span></span>
+<span class="li-arrow" aria-hidden="true"></span>
+</a>
+<a style="--ic:#e11d2e" class="link-item" href="https://kali-guide.pages.dev" target="_blank" rel="noopener noreferrer">
+<span class="li-icon" style="--ic:#e11d2e"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+<span class="li-text"><span class="li-title">The Complete Kali Guide</span><span class="li-sub">From beginner to professional</span></span>
+<span class="li-arrow" aria-hidden="true"></span>
+</a>
 </div>
-<h3 class="link-category">🎭 Live Classes</h3>
+</section>
+<section class="link-panel">
+<h3 class="lg-head" role="button" tabindex="0" aria-expanded="true"><span class="lg-ico" aria-hidden="true">🎭</span><span class="lg-name">Live Classes</span><span class="lg-count"></span><svg class="lg-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></h3>
 <div class="container">
-<a href="https://live-academy.pages.dev" class="card">🎭 Live Academy</a>
-<a href="https://liveclass-eosx.onrender.com" class="card">👨‍🎓👩‍🎓 Live classes Teachers</a>
-<a href="https://zeks-direct.distortionentertainment1.workers.dev" class="card">🗿 Zeks Live Class Portal🔐 Request Your Live Class / Session Link </a>
+<a style="--ic:#f472b6" class="link-item" href="https://live-academy.pages.dev" target="_blank" rel="noopener noreferrer">
+<span class="li-icon" style="--ic:#f472b6"><i class="fa-solid fa-masks-theater" aria-hidden="true"></i></span>
+<span class="li-text"><span class="li-title">Live Academy</span><span class="li-sub">Join live online lessons</span></span>
+<span class="li-arrow" aria-hidden="true"></span>
+</a>
+<a style="--ic:#fb923c" class="link-item is-staff" href="https://liveclass-eosx.onrender.com" target="_blank" rel="noopener noreferrer">
+<span class="li-icon" style="--ic:#fb923c"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i></span>
+<span class="li-text"><span class="li-title">Live Classes (Teachers)<span class="li-badge">Teachers</span></span><span class="li-sub">Host and manage classes</span></span>
+<span class="li-arrow" aria-hidden="true"></span>
+</a>
+<a style="--ic:#38bdf8" class="link-item" href="https://zeks-direct.distortionentertainment1.workers.dev" target="_blank" rel="noopener noreferrer">
+<span class="li-icon" style="--ic:#38bdf8"><i class="fa-solid fa-video" aria-hidden="true"></i></span>
+<span class="li-text"><span class="li-title">Zeks Live Class Portal</span><span class="li-sub">Request your live class / session link</span></span>
+<span class="li-arrow" aria-hidden="true"></span>
+</a>
 </div>
-<h3 class="link-category">💬 Chat & Messaging</h3>
+</section>
+<section class="link-panel">
+<h3 class="lg-head" role="button" tabindex="0" aria-expanded="true"><span class="lg-ico" aria-hidden="true">💬</span><span class="lg-name">Chat & Messaging</span><span class="lg-count"></span><svg class="lg-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></h3>
 <div class="container">
-<a href="https://de-chat.distortionentertainment1.workers.dev" class="card">🪐 de-chat</a>
-<a href="https://pigeon-chat.djzeks4.workers.dev" class="card">💬🐦 pigeon-chat</a>
-<a href="https://distortion-pigeon-chat.distortionentertainment1.workers.dev/app" class="card">📱📲 Distortion-pigeon-chat</a>
-<a href="https://pigeon-chat.djzeks4.workers.dev/announcements-admin" class="card">📢 distortion-pigeon-chat-announcements-admin</a>
-<a href="https://distortion-pigeon-chat.distortionentertainment1.workers.dev/announcements-admin.html" class="card">📣 distortion-pigeon-chat-announcements-admin</a>
+<a style="--ic:#38bdf8" class="link-item" href="https://de-chat.distortionentertainment1.workers.dev" target="_blank" rel="noopener noreferrer">
+<span class="li-icon" style="--ic:#38bdf8"><i class="fa-solid fa-user-group" aria-hidden="true"></i></span>
+<span class="li-text"><span class="li-title">De-Chat</span><span class="li-sub">Community chat rooms</span></span>
+<span class="li-arrow" aria-hidden="true"></span>
+</a>
+<a style="--ic:#34d399" class="link-item" href="https://pigeon-chat.djzeks4.workers.dev" target="_blank" rel="noopener noreferrer">
+<span class="li-icon" style="--ic:#34d399"><i class="fa-solid fa-dove" aria-hidden="true"></i></span>
+<span class="li-text"><span class="li-title">Pigeon Chat</span><span class="li-sub">Fast private messaging</span></span>
+<span class="li-arrow" aria-hidden="true"></span>
+</a>
+<a style="--ic:#f2c230" class="link-item" href="https://distortion-pigeon-chat.distortionentertainment1.workers.dev/app" target="_blank" rel="noopener noreferrer">
+<span class="li-icon" style="--ic:#f2c230"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i></span>
+<span class="li-text"><span class="li-title">Distortion Pigeon Chat</span><span class="li-sub">Pigeon Chat, Distortion edition</span></span>
+<span class="li-arrow" aria-hidden="true"></span>
+</a>
+<a style="--ic:#e11d2e" class="link-item is-staff" href="https://pigeon-chat.djzeks4.workers.dev/announcements-admin" target="_blank" rel="noopener noreferrer">
+<span class="li-icon" style="--ic:#e11d2e"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></span>
+<span class="li-text"><span class="li-title">Announcements Admin<span class="li-badge">Staff</span></span><span class="li-sub">Pigeon Chat</span></span>
+<span class="li-arrow" aria-hidden="true"></span>
+</a>
+<a style="--ic:#e11d2e" class="link-item is-staff" href="https://distortion-pigeon-chat.distortionentertainment1.workers.dev/announcements-admin.html" target="_blank" rel="noopener noreferrer">
+<span class="li-icon" style="--ic:#e11d2e"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></span>
+<span class="li-text"><span class="li-title">Announcements Admin<span class="li-badge">Staff</span></span><span class="li-sub">Distortion Pigeon Chat</span></span>
+<span class="li-arrow" aria-hidden="true"></span>
+</a>
 </div>
-<h3 class="link-category">📖 Other</h3>
+</section>
+<section class="link-panel">
+<h3 class="lg-head" role="button" tabindex="0" aria-expanded="true"><span class="lg-ico" aria-hidden="true">📖</span><span class="lg-name">Other</span><span class="lg-count"></span><svg class="lg-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></h3>
 <div class="container">
-<a href="https://the-lord-is-here.onrender.com" class="card">📖 the-lord-is-here</a>
-<a href="https://distortion-entertainment.netlify.app/" class="card">🌟 Distortion Entertainment</a>
-<a href="https://zeks-ai.djzeks4.workers.dev/" class="card">🤖 Zeks AI</a>
-<a href="https://global-market-886.pages.dev/" class="card">📈 global-market</a>
+<a style="--ic:#f2c230" class="link-item" href="https://the-lord-is-here.onrender.com" target="_blank" rel="noopener noreferrer">
+<span class="li-icon" style="--ic:#f2c230"><i class="fa-solid fa-book-bible" aria-hidden="true"></i></span>
+<span class="li-text"><span class="li-title">The Lord Is Here</span><span class="li-sub">Faith & fellowship</span></span>
+<span class="li-arrow" aria-hidden="true"></span>
+</a>
+<a style="--ic:#38bdf8" class="link-item" href="https://distortion-entertainment-media.distortionentertainment1.workers.dev/" target="_blank" rel="noopener noreferrer">
+<span class="li-icon" style="--ic:#38bdf8"><i class="fa-solid fa-globe" aria-hidden="true"></i></span>
+<span class="li-text"><span class="li-title">Distortion Media</span><span class="li-sub">Main website</span></span>
+<span class="li-arrow" aria-hidden="true"></span>
+</a>
+<a style="--ic:#a78bfa" class="link-item is-staff" href="https://zeks-ai.djzeks4.workers.dev/" target="_blank" rel="noopener noreferrer">
+<span class="li-icon" style="--ic:#a78bfa"><i class="fa-solid fa-robot" aria-hidden="true"></i></span>
+<span class="li-text"><span class="li-title">Zeks AI<span class="li-badge">AI</span></span><span class="li-sub">Chat with our AI assistant</span></span>
+<span class="li-arrow" aria-hidden="true"></span>
+</a>
+<a style="--ic:#34d399" class="link-item" href="https://global-market-886.pages.dev/" target="_blank" rel="noopener noreferrer">
+<span class="li-icon" style="--ic:#34d399"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
+<span class="li-text"><span class="li-title">Global Market</span><span class="li-sub">Buy & sell online</span></span>
+<span class="li-arrow" aria-hidden="true"></span>
+</a>
 </div>
+</section>
 <!-- YOUTUBE -->
 <div class="youtube">
 <h2 id="platforms">🎥 Live Mix</h2>
@@ -1094,21 +1260,26 @@ padding:20px;
 
 <!-- GALLERY -->
 <h2 id="portfolio">🎨 Portfolio Gallery</h2>
-<div class="gallery-filter">
-<button class="filter-btn active" onclick="filterGallery('all', this)">All</button>
-<button class="filter-btn" onclick="filterGallery('dj', this)">DJ</button>
-<button class="filter-btn" onclick="filterGallery('photography', this)">Photography</button>
-<button class="filter-btn" onclick="filterGallery('design', this)">Design</button>
+<div class="gallery-filter" role="group" aria-label="Filter portfolio">
+<button class="filter-btn active" data-cat="all" aria-pressed="true" onclick="filterGallery('all', this)">All <span class="fc"></span></button>
+<button class="filter-btn" data-cat="dj" aria-pressed="false" onclick="filterGallery('dj', this)">DJ <span class="fc"></span></button>
+<button class="filter-btn" data-cat="photography" aria-pressed="false" onclick="filterGallery('photography', this)">Photography <span class="fc"></span></button>
+<button class="filter-btn" data-cat="design" aria-pressed="false" onclick="filterGallery('design', this)">Design <span class="fc"></span></button>
 </div>
-<div class="gallery" id="gallery"></div>
+<div class="gallery" id="gallery" aria-live="polite"></div>
+<p class="gallery-status" id="galleryStatus"></p>
+<div class="gallery-more"><button type="button" id="galleryMore" onclick="showMoreGallery()" style="display:none">View all works</button></div>
 
 <!-- MODAL FOR GALLERY (supports image + video) -->
-<div class="modal" id="imageModal" onclick="closeModal()">
+<div class="modal" id="imageModal" onclick="closeModal()" role="dialog" aria-modal="true" aria-label="Portfolio viewer">
 <span class="modal-close" onclick="closeModal(); event.stopPropagation()">&times;</span>
+<button class="modal-nav prev" type="button" aria-label="Previous" onclick="galleryStep(-1); event.stopPropagation()">&#8249;</button>
 <div class="modal-content" onclick="event.stopPropagation()">
 <img id="modalImage" src="" alt="Gallery Image" style="display:none;">
-<video id="modalVideo" controls style="display:none;"></video>
+<video id="modalVideo" controls playsinline style="display:none;"></video>
 </div>
+<button class="modal-nav next" type="button" aria-label="Next" onclick="galleryStep(1); event.stopPropagation()">&#8250;</button>
+<div class="modal-bar"><span id="modalCat"></span><span id="modalCount"></span></div>
 </div>
 
 <!-- VIDEOS SECTION -->
@@ -2437,29 +2608,56 @@ const PRICING_NOTES = {
 'Programming': {Basic:['Small script, fix or one-page tool','1 revision','7-day support'],Standard:['Custom web app or business system','Up to 3 revisions','30-day support'],Premium:['Large multi-feature system','Integrations & admin dashboard','90-day support']}
 };
 
+const PRICING_ICONS = {'DJ Services':'🎧','Photography':'📸','Graphic Design':'🎨','Cyber Security':'🔐','Programming':'💻'};
+const PRICING_COLORS = {'DJ Services':'#a78bfa','Photography':'#fb923c','Graphic Design':'#f472b6','Cyber Security':'#e11d2e','Programming':'#38bdf8'};
+const CHECK_SVG = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function pricingNotes(service, tier){
+  if(PRICING_NOTES[service]) return PRICING_NOTES[service][tier];
+  const notes = [tier + ' Support', '4-hour Duration', 'Equipment Included'];
+  if(tier==='Standard') notes.push('Extra Hour Available');
+  if(tier==='Premium'){ notes.splice(1,1,'Unlimited Duration'); notes.push('Premium Equipment'); }
+  return notes;
+}
 function loadPricing(){
 const container = document.getElementById('pricingContainer');
 container.innerHTML = '';
-Object.entries(pricingData).forEach(([service, tiers]) => {
+const TIERS = ['Basic','Standard','Premium'];
+Object.entries(pricingData).forEach(([service, tiers], idx) => {
 const card = document.createElement('div');
 card.className = 'pricing-card';
+card.style.setProperty('--pc', PRICING_COLORS[service] || '#f2c230');
+card.style.setProperty('--i', idx);
+const from = Math.min(tiers.Basic, tiers.Standard, tiers.Premium);
 card.innerHTML = `
-<h3>${service}</h3>
-<div style="border-top:2px solid gold;margin:15px 0;"></div>
-${['Basic','Standard','Premium'].map(tier => `
-<div style="text-align:left;margin:15px 0;">
-<strong>${tier}</strong><br>
-<span class="price">KES ${tiers[tier].toLocaleString()}</span>
-<ul class="price-features">
-${PRICING_NOTES[service] ? PRICING_NOTES[service][tier].map(x=>'<li>✓ '+x+'</li>').join('') : `<li>✓ ${tier} Support</li>
-<li>✓ 4-hour Duration</li>
-<li>✓ Equipment Included</li>
-${tier==='Standard'?'<li>✓ Extra Hour Available</li>':''}
-${tier==='Premium'?'<li>✓ Unlimited Duration</li><li>✓ Premium Equipment</li>':''}`}
-</ul>
+<div class="pc-head">
+<span class="pc-ico" aria-hidden="true">${PRICING_ICONS[service] || '⭐'}</span>
+<div><h3>${service}</h3><span class="pc-from">From KES ${from.toLocaleString()}</span></div>
 </div>
-`).join('')}
+<div class="pc-tabs" role="tablist" aria-label="${service} packages">
+${TIERS.map(t => `<button type="button" role="tab" class="pc-tab${t==='Standard'?' active':''}" data-tier="${t}" aria-selected="${t==='Standard'}">${t}${t==='Standard'?'<i class="pc-pop">Popular</i>':''}</button>`).join('')}
+</div>
+${TIERS.map(t => `
+<div class="pc-panel${t==='Standard'?' active':''}" role="tabpanel" data-tier="${t}">
+<div class="pc-price"><small>KES</small><b>${tiers[t].toLocaleString()}</b></div>
+<ul class="pc-list">${pricingNotes(service,t).map(n => `<li><span class="pc-check">${CHECK_SVG}</span><span>${n}</span></li>`).join('')}</ul>
+</div>`).join('')}
+<a href="#booking" class="pc-book" data-service="${service}">Book <span class="pc-book-tier">Standard</span> <span aria-hidden="true">→</span></a>
 `;
+card.addEventListener('click', e => {
+  const tab = e.target.closest('.pc-tab');
+  if(tab){
+    const t = tab.dataset.tier;
+    card.querySelectorAll('.pc-tab').forEach(x => { const on = x===tab; x.classList.toggle('active', on); x.setAttribute('aria-selected', on); });
+    card.querySelectorAll('.pc-panel').forEach(p => p.classList.toggle('active', p.dataset.tier===t));
+    card.querySelector('.pc-book-tier').textContent = t;
+    return;
+  }
+  if(e.target.closest('.pc-book')){
+    const sv = document.getElementById('service'), tr = document.getElementById('tier');
+    if(sv){ sv.value = service; sv.dispatchEvent(new Event('change')); }
+    if(tr){ tr.value = card.querySelector('.pc-tab.active').dataset.tier; tr.dispatchEvent(new Event('change')); }
+  }
+});
 container.appendChild(card);
 });
 }
@@ -2535,91 +2733,176 @@ const galleryData = [
   }
 ];
 
-function loadGallery(filter = 'all'){
-const gallery = document.getElementById('gallery');
-gallery.innerHTML = '';
-galleryData.filter(item => filter === 'all' || item.category === filter).forEach(item => {
-const div = document.createElement('div');
-div.className = 'gallery-item';
-if(item.type === 'video'){
-  // video thumbnail with play icon
-  div.onclick = () => openModal(item);
-  div.innerHTML = `
-    <img src="${item.poster || item.src}" alt="${item.title}">
-    <div class="play-icon"><i class="fa fa-play-circle"></i></div>
-  `;
-} else {
-  div.onclick = () => openModal(item);
-  div.innerHTML = `<img src="${item.src}" alt="${item.title}">`;
-}
-gallery.appendChild(div);
-});
+const GALLERY_SHOW = 4;   // exactly four featured pieces are shown
+let galleryView = [];      // every item in the current filter, featured four first (the viewer browses all)
+let lightboxIndex = -1;
+const GAL_LABELS = {dj:{t:'DJ',e:'🎧'}, photography:{t:'Photography',e:'📸'}, design:{t:'Design',e:'🎨'}};
+function galLabel(c){ return GAL_LABELS[c] || {t:'Project',e:'⭐'}; }
+const SVG_ZOOM = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+const SVG_PLAY = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+
+function updateGalleryCounts(){
+  document.querySelectorAll('.filter-btn[data-cat]').forEach(btn => {
+    const c = btn.dataset.cat;
+    const n = c === 'all' ? galleryData.length : galleryData.filter(i => i.category === c).length;
+    const el = btn.querySelector('.fc'); if(el) el.textContent = n;
+  });
 }
 
+/* Featured four: on "All" take one piece from each category in turn so the four show variety. */
+function orderGallery(filter){
+  const pool = galleryData.filter(item => filter === 'all' || item.category === filter);
+  if(filter !== 'all') return pool;
+  const buckets = ['dj','photography','design'].map(c => pool.filter(i => i.category === c));
+  const featured = [];
+  for(let r = 0; featured.length < GALLERY_SHOW && r < pool.length; r++){
+    for(const bk of buckets){ if(bk[r] && featured.length < GALLERY_SHOW) featured.push(bk[r]); }
+  }
+  return featured.concat(pool.filter(i => !featured.includes(i)));
+}
+
+function loadGallery(filter = 'all'){
+  const gallery = document.getElementById('gallery');
+  gallery.innerHTML = '';
+  galleryView = orderGallery(filter);
+  const shown = galleryView.slice(0, GALLERY_SHOW);
+  shown.forEach((item, idx) => {
+    const lab = galLabel(item.category);
+    const div = document.createElement('div');
+    div.className = 'gallery-item';
+    div.tabIndex = 0;
+    div.setAttribute('role', 'button');
+    div.setAttribute('aria-label', 'View ' + lab.t + (item.type === 'video' ? ' video' : ' work') + ' ' + (idx + 1));
+    div.style.animationDelay = idx * 70 + 'ms';
+    const img = document.createElement('img');
+    img.src = item.poster || item.src;
+    img.alt = lab.t + ' portfolio piece';
+    img.loading = 'lazy'; img.decoding = 'async';
+    div.appendChild(img);
+    if(item.type === 'video'){
+      const p = document.createElement('div'); p.className = 'play-icon';
+      p.innerHTML = SVG_PLAY; div.appendChild(p);
+    }
+    const over = document.createElement('div'); over.className = 'g-over';
+    over.innerHTML = '<div class="g-meta"><span class="g-num">' + String(idx + 1).padStart(2,'0') + '</span><span class="g-tag"><span aria-hidden="true">' + lab.e + '</span>' + lab.t + '</span></div><span class="g-zoom">' + (item.type === 'video' ? SVG_PLAY : SVG_ZOOM) + '</span>';
+    div.appendChild(over);
+    div.onclick = () => openModal(item);
+    div.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openModal(item); } };
+    gallery.appendChild(div);
+  });
+  const more = document.getElementById('galleryMore');
+  const rest = galleryView.length - shown.length;
+  if(more){
+    more.style.display = rest > 0 ? 'inline-flex' : 'none';
+    more.innerHTML = 'View all ' + galleryView.length + ' works <span aria-hidden="true">→</span>';
+  }
+  const st = document.getElementById('galleryStatus');
+  if(st) st.textContent = galleryView.length ? (rest > 0 ? 'Featured ' + shown.length + ' of ' + galleryView.length + ' pieces' : '') : 'Nothing here yet — check back soon.';
+  updateGalleryCounts();
+}
+
+function showMoreGallery(){ if(galleryView.length) openModal(galleryView[0]); }
+
 function filterGallery(category, btnEl){
-loadGallery(category);
-document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-if(btnEl) btnEl.classList.add('active');
+  loadGallery(category);
+  document.querySelectorAll('.filter-btn').forEach(btn => { btn.classList.remove('active'); btn.setAttribute('aria-pressed','false'); });
+  if(btnEl){ btnEl.classList.add('active'); btnEl.setAttribute('aria-pressed','true'); }
 }
 
 function openModal(item){
 const modal = document.getElementById('imageModal');
 const img = document.getElementById('modalImage');
 const vid = document.getElementById('modalVideo');
+lightboxIndex = galleryView.indexOf(item);
+modal.classList.toggle('single', lightboxIndex < 0 || galleryView.length < 2);
+renderLightbox(item);
+modal.classList.add('active');
+document.body.style.overflow = 'hidden';
+}
 
-// reset
+function renderLightbox(item){
+const img = document.getElementById('modalImage');
+const vid = document.getElementById('modalVideo');
 img.style.display = 'none';
 vid.style.display = 'none';
 try { vid.pause(); } catch(e){}
 vid.removeAttribute('src'); // stop previous video
-
 if(item.type === 'video'){
   vid.src = item.videoSrc;
   if(item.poster) vid.setAttribute('poster', item.poster);
   vid.style.display = 'block';
-  // wait a tick to load
   setTimeout(()=> { try{ vid.load(); }catch(e){} }, 50);
 } else {
   img.src = item.src;
   img.style.display = 'block';
 }
+const cat = document.getElementById('modalCat'), cnt = document.getElementById('modalCount');
+if(cat) cat.textContent = item.category ? galLabel(item.category).e + ' ' + galLabel(item.category).t : '';
+if(cnt) cnt.textContent = lightboxIndex >= 0 ? (lightboxIndex + 1) + ' / ' + galleryView.length : '';
+}
 
-modal.classList.add('active');
+function galleryStep(dir){
+  if(lightboxIndex < 0 || galleryView.length < 2) return;
+  lightboxIndex = (lightboxIndex + dir + galleryView.length) % galleryView.length;
+  renderLightbox(galleryView[lightboxIndex]);
 }
 
 function closeModal(){
 const modal = document.getElementById('imageModal');
 const vid = document.getElementById('modalVideo');
 modal.classList.remove('active');
+document.body.style.overflow = '';
 if(vid){
   vid.pause();
   vid.removeAttribute('src');
 }
+lightboxIndex = -1;
 }
+
+document.addEventListener('keydown', e => {
+  const m = document.getElementById('imageModal');
+  if(!m || !m.classList.contains('active')) return;
+  if(e.key === 'Escape') closeModal();
+  else if(e.key === 'ArrowLeft') galleryStep(-1);
+  else if(e.key === 'ArrowRight') galleryStep(1);
+});
+(function(){ // swipe left/right on phones
+  const el = document.getElementById('imageModal'); if(!el) return;
+  let x0 = null, y0 = null;
+  el.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
+  el.addEventListener('touchend', e => {
+    if(x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) galleryStep(dx < 0 ? 1 : -1);
+    x0 = null;
+  }, {passive:true});
+})();
 
 // ============= TEAM DATA =============
 const teamData = [
-{name: 'Maureen Mutinda', role: 'Company Manager', emoji: '👤', instagram: 'https://instagram.com', tiktok: 'https://tiktok.com', youtube: 'https://youtube.com'}, 
-{name: 'DJ Zeks', role: 'Head DJ & Founder', emoji: '🎧', instagram: 'https://instagram.com', tiktok: 'https://tiktok.com', youtube: 'https://youtube.com'},
-{name: 'Kendhive Kioko', role: 'Lead Photographer', emoji: '📸', instagram: 'https://instagram.com', tiktok: 'https://tiktok.com', youtube: 'https://youtube.com'},
-{name: 'Kendry Wairimu', role: 'Creative Director', emoji: '🎨', instagram: 'https://instagram.com', tiktok: 'https://tiktok.com', youtube: 'https://youtube.com'},
-{name: 'Kendra Mutheu', role: 'Cyber security Director', emoji: '🌍', instagram: 'https://instagram.com', tiktok: 'https://tiktok.com', youtube: 'https://youtube.com'}
+{name: 'Maureen Mutinda', color: '#f2c230', role: 'Company Manager', emoji: '👤', instagram: 'https://instagram.com', tiktok: 'https://tiktok.com', youtube: 'https://youtube.com'}, 
+{name: 'DJ Zeks', color: '#a78bfa', role: 'Head DJ & Founder', emoji: '🎧', instagram: 'https://instagram.com', tiktok: 'https://tiktok.com', youtube: 'https://youtube.com'},
+{name: 'Kendhive Kioko', color: '#fb923c', role: 'Lead Photographer', emoji: '📸', instagram: 'https://instagram.com', tiktok: 'https://tiktok.com', youtube: 'https://youtube.com'},
+{name: 'Kendry Wairimu', color: '#f472b6', role: 'Creative Director', emoji: '🎨', instagram: 'https://instagram.com', tiktok: 'https://tiktok.com', youtube: 'https://youtube.com'},
+{name: 'Kendra Mutheu', color: '#e11d2e', role: 'Cyber security Director', emoji: '🌍', instagram: 'https://instagram.com', tiktok: 'https://tiktok.com', youtube: 'https://youtube.com'}
 ];
 
 function loadTeam(){
 const container = document.getElementById('teamContainer');
 container.innerHTML = '';
-teamData.forEach(member => {
+teamData.forEach((member, i) => {
 const card = document.createElement('div');
 card.className = 'team-card';
+card.style.setProperty('--mc', member.color || '#f2c230');
+card.style.setProperty('--i', i);
 card.innerHTML = `
-<div class="team-avatar">${member.emoji}</div>
+<div class="team-avatar"><span>${member.emoji}</span></div>
 <h3>${member.name}</h3>
-<p>${member.role}</p>
+<p class="team-role">${member.role}</p>
 <div class="social-links">
-<a href="${member.instagram}" title="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
-<a href="${member.tiktok}" title="TikTok" target="_blank"><i class="fab fa-tiktok"></i></a>
-<a href="${member.youtube}" title="YouTube" target="_blank"><i class="fab fa-youtube"></i></a>
+<a class="soc-ig" href="${member.instagram}" title="Instagram" aria-label="${member.name} on Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg></a>
+<a class="soc-tt" href="${member.tiktok}" title="TikTok" aria-label="${member.name} on TikTok" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5v10.2a3.7 3.7 0 1 1-3.7-3.7"/><path d="M14 3.5c.3 2.4 1.9 4.1 4.6 4.3"/></svg></a>
+<a class="soc-yt" href="${member.youtube}" title="YouTube" aria-label="${member.name} on YouTube" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.4v5.2l4.6-2.6z" fill="currentColor"/></svg></a>
 </div>
 `;
 container.appendChild(card);
@@ -2921,6 +3204,182 @@ body.light-mode .dzHol-btns a{color:#222;border-color:rgba(0,0,0,.2)}
 @keyframes dzHolBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes dzHolFall{to{transform:translateY(560px) rotate(540deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.dzHol-emoji,.dzHol-conf,.dzHol-card,#dzHol.show{animation:none}.dzHol-conf{display:none}}
+
+/* ===================== REDESIGNED TEAM / PRICING / PORTFOLIO ===================== */
+.team-container,.pricing-container,#gallery,.gallery-filter,.gallery-more,.gallery-status{
+--surface:#141418;--surface-2:#1b1b21;--text:#f4f4f6;--muted:#a4a4af;--border:rgba(255,255,255,.09);--border-strong:rgba(255,255,255,.17);
+--gold:#f2c230;--gold-2:#d99a00;--red:#e11d2e;--on-gold:#17130a;--shadow:0 12px 32px rgba(0,0,0,.35)}
+body.light-mode .team-container,body.light-mode .pricing-container,body.light-mode #gallery,body.light-mode .gallery-filter,body.light-mode .gallery-more,body.light-mode .gallery-status{
+--surface:#ffffff;--surface-2:#f2f0ea;--text:#17171c;--muted:#5d5d69;--border:rgba(20,20,30,.10);--border-strong:rgba(20,20,30,.20);--shadow:0 12px 32px rgba(20,20,30,.10)}
+@keyframes teamRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pcFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes gIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ---------- TEAM ---------- */
+body .team-container{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;max-width:1180px;margin:0 auto}
+body .team-container .team-card{--mc:#f2c230;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:0 16px 20px;border-radius:22px;
+color:var(--text);backdrop-filter:none;
+background:linear-gradient(180deg,color-mix(in srgb,var(--mc) 7%,var(--surface)),var(--surface) 55%);
+border:1px solid color-mix(in srgb,var(--mc) 22%,var(--border));box-shadow:var(--shadow);
+transition:transform .3s,border-color .3s,box-shadow .3s;animation:teamRise .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*90ms)}
+.team-card::before{content:"";align-self:stretch;height:84px;margin:0 -16px;background:
+ radial-gradient(90px 90px at 18% 10%,color-mix(in srgb,var(--mc) 55%,transparent),transparent 70%),
+ radial-gradient(110px 100px at 88% 0%,color-mix(in srgb,var(--mc) 30%,transparent),transparent 70%),
+ repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 10px),var(--surface-2)}
+.team-card::after{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--mc),transparent)}
+body .team-container .team-avatar{position:relative;width:98px;height:98px;margin:-49px auto 14px;padding:4px;border-radius:50%;font-size:0;
+background:conic-gradient(from 200deg,var(--mc),color-mix(in srgb,var(--mc) 25%,#fff),var(--mc));
+box-shadow:0 0 0 6px color-mix(in srgb,var(--mc) 12%,transparent),0 10px 26px color-mix(in srgb,var(--mc) 35%,transparent);transition:transform .35s}
+.team-avatar span{width:100%;height:100%;display:grid;place-items:center;border-radius:50%;font-size:40px;border:3px solid var(--surface);
+background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--mc) 22%,var(--surface-2)),var(--surface))}
+body .team-container .team-card h3{color:var(--text);font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.3;margin:0}
+body .team-container .team-card .team-role{display:inline-block;margin:9px 0 0;padding:4px 12px;border-radius:999px;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+color:var(--mc);background:color-mix(in srgb,var(--mc) 13%,transparent);border:1px solid color-mix(in srgb,var(--mc) 38%,transparent)}
+body.light-mode .team-card .team-role{color:color-mix(in srgb,var(--mc) 70%,#000)}
+body .team-container .social-links{align-self:stretch;margin-top:18px;padding-top:16px;gap:10px;border-top:1px dashed var(--border-strong)}
+body .team-container .social-links a{width:40px;height:40px;display:grid;place-items:center;border-radius:14px;font-size:0;color:var(--text);background:var(--surface-2);border:1px solid var(--border);
+transition:transform .25s,background .25s,color .25s,border-color .25s,box-shadow .25s}
+.social-links a svg{display:block}
+.social-links a:active{transform:scale(.92)}
+@media (hover:hover){
+ body .team-container .team-card:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(0,0,0,.45),0 0 0 1px color-mix(in srgb,var(--mc) 25%,transparent);border-color:color-mix(in srgb,var(--mc) 60%,transparent)}
+ .team-card:hover .team-avatar{transform:scale(1.06) rotate(-3deg)}
+ body .team-container .social-links a:hover{transform:translateY(-3px);color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+ .social-links a.soc-ig:hover{background:linear-gradient(45deg,#f9a03f,#e1306c 55%,#833ab4)}
+ .social-links a.soc-tt:hover{background:#111;box-shadow:-2px -2px 0 #25f4ee,2px 2px 0 #fe2c55}
+ .social-links a.soc-yt:hover{background:#ff0000}
+}
+@media(max-width:768px){
+ #teamContainer{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
+ #teamContainer>.team-card:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 5px);justify-self:center}
+ body .team-container .team-card{padding:0 10px 16px;border-radius:20px}
+ .team-card::before{height:66px;margin:0 -10px}
+ body .team-container .team-avatar{width:80px;height:80px;margin:-40px auto 12px}
+ .team-avatar span{font-size:32px}
+ body .team-container .team-card h3{font-size:15.5px}
+ body .team-container .team-card .team-role{font-size:10.5px;padding:3px 10px;letter-spacing:.04em}
+ body .team-container .social-links{gap:7px;margin-top:14px;padding-top:12px}
+ body .team-container .social-links a{width:36px;height:36px;border-radius:12px}
+}
+
+/* ---------- PRICING ---------- */
+body .pricing-container{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:stretch;gap:18px;max-width:1180px;margin:0 auto}
+body .pricing-container .pricing-card{--pc:#f2c230;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:22px;border-radius:22px;text-align:left;color:var(--text);
+background:linear-gradient(165deg,color-mix(in srgb,var(--pc) 9%,var(--surface)),var(--surface) 55%);
+border:1px solid color-mix(in srgb,var(--pc) 24%,var(--border));box-shadow:var(--shadow);
+transition:transform .3s,border-color .3s,box-shadow .3s;animation:teamRise .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*80ms)}
+body .pricing-container .pricing-card:hover{border-color:color-mix(in srgb,var(--pc) 60%,transparent);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+@media (hover:hover){body .pricing-container .pricing-card:hover{transform:translateY(-5px)}}
+.pricing-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--pc),transparent)}
+.pricing-card::after{content:"";position:absolute;top:-70px;right:-70px;width:180px;height:180px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--pc) 30%,transparent),transparent 70%)}
+.pc-head{position:relative;z-index:1;display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.pc-ico{width:52px;height:52px;flex:none;display:grid;place-items:center;font-size:25px;border-radius:16px;
+background:color-mix(in srgb,var(--pc) 16%,transparent);border:1px solid color-mix(in srgb,var(--pc) 40%,transparent);box-shadow:0 8px 20px color-mix(in srgb,var(--pc) 25%,transparent)}
+body .pricing-container .pricing-card h3{color:var(--text);font-size:19px;font-weight:700;margin:0;line-height:1.25}
+.pc-from{display:block;font-size:12.5px;font-weight:600;color:var(--pc);margin-top:2px}
+body.light-mode .pc-from{color:color-mix(in srgb,var(--pc) 72%,#000)}
+.pc-tabs{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border)}
+.pc-tab{position:relative;font:600 13px 'Poppins',sans-serif;padding:9px 4px;border:0;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+.pc-tab.active{color:#111;background:var(--pc);box-shadow:0 4px 14px color-mix(in srgb,var(--pc) 45%,transparent)}
+.pc-tab:focus-visible{outline:2px solid var(--pc);outline-offset:2px}
+.pc-pop{position:absolute;top:-9px;right:6px;font-style:normal;font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border-radius:999px;color:var(--on-gold);background:linear-gradient(135deg,var(--gold),var(--gold-2));box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.pc-panel{display:none;position:relative;z-index:1;padding:20px 2px 6px;flex:1}
+.pc-panel.active{display:block;animation:pcFade .3s ease both}
+.pc-price{display:flex;align-items:baseline;gap:6px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px dashed var(--border-strong)}
+.pc-price small{font-size:14px;font-weight:600;color:var(--muted)}
+.pc-price b{font-size:36px;font-weight:700;letter-spacing:-.02em;line-height:1;color:var(--text)}
+.pc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.pc-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:var(--text);text-align:left}
+.pc-check{flex:none;width:20px;height:20px;margin-top:1px;display:grid;place-items:center;border-radius:50%;color:var(--pc);background:color-mix(in srgb,var(--pc) 16%,transparent);border:1px solid color-mix(in srgb,var(--pc) 35%,transparent)}
+body.light-mode .pc-check{color:color-mix(in srgb,var(--pc) 72%,#000)}
+.pc-book{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;padding:13px 20px;border-radius:12px;background:var(--pc);color:#111;font:600 15px 'Poppins',sans-serif;text-decoration:none;box-shadow:0 8px 20px color-mix(in srgb,var(--pc) 35%,transparent);transition:filter .2s,transform .2s}
+.pc-book:hover{filter:brightness(1.08)}.pc-book:active{transform:scale(.98)}
+.pc-book-tier{font-weight:700}
+@media(max-width:768px){body .pricing-container{grid-template-columns:1fr}.pricing-container .pricing-card{padding:18px}.pc-price b{font-size:32px}}
+
+/* ---------- PORTFOLIO (four featured works) ---------- */
+body .gallery-filter{display:flex;gap:4px;width:max-content;max-width:calc(100% - 24px);margin:6px auto 22px;padding:5px;border-radius:999px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+.gallery-filter::-webkit-scrollbar{display:none}
+body .gallery-filter .filter-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:500 14px 'Poppins',sans-serif;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
+.filter-btn .fc{font-size:11px;min-width:22px;text-align:center;padding:1px 7px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+.filter-btn:hover{color:var(--text)}
+.filter-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+body .gallery-filter .filter-btn.active{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:var(--on-gold);box-shadow:0 6px 16px rgba(242,194,48,.28)}
+.filter-btn.active .fc{background:rgba(0,0,0,.14);color:var(--on-gold)}
+body #gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1180px;margin:0 auto}
+#gallery .gallery-item{height:auto;aspect-ratio:3/4;border-radius:20px;background:var(--surface);border:1px solid var(--border-strong);box-shadow:0 14px 34px rgba(0,0,0,.35);
+animation:gIn .5s ease both;-webkit-tap-highlight-color:transparent}
+#gallery .gallery-item:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#gallery .gallery-item img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+#gallery .gallery-item::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);pointer-events:none}
+#gallery .g-over{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:16px;background:linear-gradient(to top,rgba(0,0,0,.86),rgba(0,0,0,.35) 38%,rgba(0,0,0,0) 62%)}
+.g-meta{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.g-num{font-size:13px;font-weight:600;letter-spacing:.2em;color:#f2c230}
+.g-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);padding:5px 12px;border-radius:999px}
+.g-zoom{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .25s,color .25s,transform .25s}
+#gallery .play-icon{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;font-size:0;color:#fff;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1.5px solid rgba(255,255,255,.7);padding-left:3px;text-shadow:none;z-index:1}
+@media (hover:hover){
+ #gallery .gallery-item{transition:transform .35s,box-shadow .35s,border-color .35s}
+ #gallery .gallery-item:hover{transform:translateY(-6px);border-color:rgba(242,194,48,.6);box-shadow:0 22px 46px rgba(0,0,0,.5)}
+ #gallery .gallery-item:hover img{transform:scale(1.07)}
+ #gallery .gallery-item:hover .g-zoom{background:#f2c230;color:#17130a;border-color:#f2c230;transform:rotate(45deg) scale(1.05)}
+ #gallery .gallery-item:hover .g-zoom svg{transform:rotate(-45deg)}
+ #gallery .gallery-item:hover .play-icon{background:#f2c230;color:#17130a;border-color:#f2c230}
+}
+body .gallery-status{text-align:center;margin:22px 0 0;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.gallery-more{display:flex;justify-content:center;margin-top:14px}
+#galleryMore{align-items:center;justify-content:center;gap:10px;padding:13px 28px;border:0;border-radius:12px;cursor:pointer;font:600 15px 'Poppins',sans-serif;color:#17130a;
+background:linear-gradient(135deg,#f2c230,#d99a00);box-shadow:0 8px 22px rgba(242,194,48,.3);transition:transform .2s,box-shadow .2s}
+#galleryMore:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(242,194,48,.4)}
+@media(max-width:900px){body #gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:768px){
+ body #gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
+ #gallery .gallery-item{aspect-ratio:4/5;border-radius:16px}
+ #gallery .g-over{padding:11px}.g-meta{gap:6px}.g-num{font-size:11px}
+ .g-tag{font-size:9.5px;padding:4px 9px}.g-zoom{width:32px;height:32px}
+ #gallery .play-icon{width:48px;height:48px}#gallery .play-icon svg{width:18px;height:18px}
+ body .gallery-filter .filter-btn{padding:8px 12px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.team-card,.pricing-card,.pc-panel.active,#gallery .gallery-item{animation:none!important}}
+
+/* ---------- viewer navigation ---------- */
+.modal-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.5);color:#fff;font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+.modal-nav:hover{background:#f2c230;color:#17130a;border-color:#f2c230}
+.modal-nav.prev{left:16px}.modal-nav.next{right:16px}
+.modal.single .modal-nav{display:none}
+.modal-bar{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:14px;font-size:13px;color:#fff;letter-spacing:.06em;pointer-events:none}
+.modal-bar span{padding:5px 14px;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.18)}
+.modal.single .modal-bar span:empty,.modal-bar span:empty{display:none}
+@media(max-width:768px){.modal-nav{width:40px;height:40px}.modal-nav.prev{left:8px}.modal-nav.next{right:8px}}
+
+/* ===== LINK GROUP PANELS (plain) ===== */
+.link-panel{max-width:1180px;margin:22px auto;padding:0 6px 8px;border-radius:24px;background:#141418;border:1px solid rgba(255,255,255,.09);box-shadow:0 12px 32px rgba(0,0,0,.35)}
+body.light-mode .link-panel{background:#fff;border-color:rgba(20,20,30,.10);box-shadow:0 12px 32px rgba(20,20,30,.08)}
+@media(max-width:768px){.link-panel{margin:14px 10px;border-radius:20px}}
+/* ===== COLLAPSIBLE GROUPS (matches the app) ===== */
+.li-arrow::before{content:"\2197";font-family:'Poppins',system-ui,sans-serif;font-weight:600;font-size:12px;line-height:1}
+.link-panel .lg-head{display:flex;align-items:center;gap:12px;margin:0;padding:14px 18px;cursor:pointer;user-select:none;text-align:left;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#f2c230;text-shadow:0 2px 12px rgba(0,0,0,.6);border:0;-webkit-tap-highlight-color:transparent}
+.link-panel .lg-head:focus-visible{outline:2px solid #f2c230;outline-offset:-3px;border-radius:20px}
+.link-panel:not(.collapsed) .lg-head{border-bottom:1px solid rgba(242,194,48,.25)}
+.lg-ico{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;font-size:16px;letter-spacing:0;background:rgba(242,194,48,.14);border:1px solid rgba(242,194,48,.3)}
+.lg-name{flex:1}
+.lg-count{font-size:11px;letter-spacing:.04em;color:#c3c3cc;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14);padding:2px 10px;border-radius:999px;font-weight:500}
+.lg-chev{color:#c3c3cc;transition:transform .25s;flex:none}
+.link-panel.collapsed .lg-chev{transform:rotate(-90deg)}
+.link-panel.collapsed .container{display:none}
+.link-panel{padding:0 6px 8px}
+.link-panel.collapsed{padding-bottom:0}
+.link-search{position:relative;max-width:460px;margin:22px auto 4px;padding:0 16px}
+.link-search svg{position:absolute;left:32px;top:50%;transform:translateY(-50%);color:#a4a4af;pointer-events:none}
+.link-search input{width:100%;padding:13px 16px 13px 44px;border-radius:999px;border:1px solid rgba(255,255,255,.17);background:rgba(20,20,24,.85);color:#f4f4f6;font:inherit;font-size:14.5px;outline:none;transition:border-color .2s,box-shadow .2s}
+.link-search input:focus{border-color:#f2c230;box-shadow:0 0 0 3px rgba(242,194,48,.18)}
+body.light-mode .link-search input{background:#fff;color:#17171c;border-color:rgba(20,20,30,.2)}
+.link-empty{text-align:center;color:#a4a4af;margin:12px 0}
+body.light-mode .link-panel .lg-head{color:#946700;text-shadow:none}
+body.light-mode .link-panel:not(.collapsed) .lg-head{border-bottom-color:rgba(148,103,0,.25)}
+body.light-mode .lg-count{color:#5d5d69;background:#f2f0ea;border-color:rgba(20,20,30,.10)}
+body.light-mode .lg-chev{color:#5d5d69}
 </style>
 <div id="dzHol" role="dialog" aria-modal="true" aria-labelledby="dzHolTitle"></div>
 <script>
@@ -3052,6 +3511,34 @@ links.forEach(a=>a.classList.toggle('active',a===cur));
 if(cur)cur.scrollIntoView({block:'nearest',inline:'center'});
 }
 window.addEventListener('scroll',spy,{passive:true});
+})();
+</script>
+<script>
+(function(){
+  var groups=[].slice.call(document.querySelectorAll('.link-panel'));
+  var input=document.getElementById('linkSearch'), empty=document.getElementById('linkEmpty');
+  groups.forEach(function(g,i){
+    var head=g.querySelector('.lg-head'); if(!head) return;
+    g.querySelector('.lg-count').textContent=g.querySelectorAll('.link-item').length;
+    function toggle(){var c=g.classList.toggle('collapsed');head.setAttribute('aria-expanded',!c)}
+    head.addEventListener('click',toggle);
+    head.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
+    if(window.matchMedia('(max-width:768px)').matches && i>0){g.classList.add('collapsed');head.setAttribute('aria-expanded','false')}
+  });
+  input&&input.addEventListener('input',function(){
+    var q=input.value.trim().toLowerCase(), any=false;
+    groups.forEach(function(g){
+      var vis=0;
+      g.querySelectorAll('.link-item').forEach(function(a){
+        var ok=!q||a.textContent.toLowerCase().indexOf(q)>-1;
+        a.style.display=ok?'':'none'; if(ok)vis++;
+      });
+      g.style.display=vis?'':'none';
+      if(q&&vis){g.classList.remove('collapsed');var h=g.querySelector('.lg-head');if(h)h.setAttribute('aria-expanded','true')}
+      if(vis)any=true;
+    });
+    empty.hidden=any;
+  });
 })();
 </script>
 </body>
